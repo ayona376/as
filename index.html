@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Austin!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@600&display=swap');
+
+        body, html {
+            margin: 0; padding: 0; height: 100%; width: 100%;
+            overflow: hidden; font-family: 'Poppins', sans-serif;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #ffd1ff);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; height: 100vh; text-align: center;
+            position: relative; z-index: 100;
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: #d4005d; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        .btn {
+            background: #ff4d6d; color: white; border: none; padding: 15px 30px;
+            font-size: 1.2rem; border-radius: 50px; cursor: pointer;
+            display: none; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Floating Animation */
+        .floating-wish {
+            position: absolute; font-size: 2rem; font-weight: bold; color: #d4005d;
+            animation: floatUp 5s linear forwards; pointer-events: none;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Quiz Box */
+        #quiz-box {
+            display: none; background: white; padding: 20px; border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 280px;
+        }
+        .opt {
+            display: block; width: 100%; margin: 10px 0; padding: 10px;
+            border: 1px solid #ff4d6d; border-radius: 5px; cursor: pointer;
+        }
+        .opt:hover { background: #fee2e9; }
+
+        .floater { position: fixed; top: -10%; animation: fall linear infinite; pointer-events: none; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="container">
+        <h1>Happy Birthday Austin 🎂</h1>
+        <button id="mainBtn" class="btn" onclick="startShow()">Ithu Click Cheyyamo?</button>
+    </div>
+
+    <div id="page2" class="container" style="display:none;">
+        <div id="quiz-box">
+            <h3 style="color:#d4005d">Ninak ethra varsham koode jeevikanam?</h3>
+            <div id="options" style="display:none;">
+                <button class="opt" onclick="wrong()">50 Year</button>
+                <button class="opt" onclick="wrong()">70 Year</button>
+                <button class="opt" onclick="right()">100 Year</button>
+            </div>
+            <p id="error" style="color:red; display:none;">Try again!</p>
+        </div>
+        <h2 id="finalText" style="display:none; font-family:'Dancing Script'; font-size: 3rem;"></h2>
+    </div>
+
+    <script>
+        // Button appears after 2s
+        setTimeout(() => document.getElementById('mainBtn').style.display = 'block', 2000);
+
+        function startShow() {
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'flex';
+
+            const wishes = ["Best wishes from Ayona", "Stay Long ✨", "Enjoy Your Day 🥳", "Stay Strong 💪", "Best of Luck 🍀"];
+            wishes.forEach((w, i) => {
+                setTimeout(() => createWish(w), i * 1000);
+            });
+
+            setTimeout(() => {
+                document.getElementById('quiz-box').style.display = 'block';
+                setTimeout(() => document.getElementById('options').style.display = 'block', 1000);
+            }, 6000);
+
+            setInterval(createFlower, 300);
+        }
+
+        function createWish(txt) {
+            const div = document.createElement('div');
+            div.className = 'floating-wish';
+            div.innerText = txt;
+            div.style.left = Math.random() * 50 + 20 + 'vw';
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 5000);
+        }
+
+        function createFlower() {
+            const items = ['🌸','🌹','❤️','✨'];
+            const f = document.createElement('div');
+            f.className = 'floater';
+            f.innerHTML = items[Math.floor(Math.random()*items.length)];
+            f.style.left = Math.random()*100+'vw';
+            f.style.fontSize = '25px';
+            f.style.animationDuration = Math.random()*3+2+'s';
+            document.body.appendChild(f);
+            setTimeout(() => f.remove(), 5000);
+        }
+
+        function wrong() {
+            document.getElementById('error').style.display = 'block';
+            setTimeout(() => document.getElementById('error').style.display = 'none', 1000);
+        }
+
+        function right() {
+            document.getElementById('quiz-box').style.display = 'none';
+            const ft = document.getElementById('finalText');
+            ft.style.display = 'block';
+            ft.innerText = "Ayyeda mone 😊";
+            
+            setTimeout(() => {
+                ft.innerText = "Best wishes from Ayona";
+                ft.style.color = "#ff0080";
+                ft.style.animation = "bounce 1s infinite";
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
